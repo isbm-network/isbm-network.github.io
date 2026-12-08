@@ -250,11 +250,31 @@ td.c.on{outline:2px solid #fff5c8;box-shadow:0 0 18px #fff5c8}
 td.c.hidc{background:#fff5c81a;color:#fff5c8;border:1px solid #fff5c866;font-size:12px}
 .split td.c.hidc{background:#fff5c8}
 @media(max-width:800px){.tgrid{grid-template-columns:minmax(0,1fr)}.titems{flex-direction:row;overflow-x:auto}.ti{flex:none;max-width:200px}.journey{grid-template-columns:minmax(0,1fr)!important;padding-top:0}.journey:before,.journey .runner,.stn:before{display:none}.gaps,.big2,.trow{grid-template-columns:minmax(0,1fr)}.trow i{display:none}}
-.modesw{display:flex;gap:2px;padding:3px;border:1px solid rgba(185,237,194,.3);border-radius:99px;background:#04120b;font-size:12px}.modesw a{margin:0;border:0;padding:6px 12px;border-radius:99px;color:#a3b7a6;text-decoration:none;white-space:nowrap}.modesw a.on{background:#ffd84a;color:#231b00;font-weight:800}</style>
+.modesw{display:flex;gap:2px;padding:3px;border:1px solid rgba(185,237,194,.3);border-radius:99px;background:#04120b;font-size:12px}.modesw a{margin:0;border:0;padding:6px 12px;border-radius:99px;color:#a3b7a6;text-decoration:none;white-space:nowrap}.modesw a.on{background:#ffd84a;color:#231b00;font-weight:800}
+/* ===== 樣式切換：L 原版（粒子）／J 媒合矩陣 ===== */
+#sv{display:flex;gap:3px;align-items:center;font-size:12px;color:var(--muted)}
+#sv button{border:1px solid currentColor;background:none;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;opacity:.6}
+#sv button[aria-pressed=true]{opacity:1;background:var(--gold);color:#231b00;border-color:var(--gold)}
+@keyframes jflow{to{background-position:200% center}}@keyframes jflare{to{opacity:.4}}@keyframes jblip{from{transform:translateX(-30vw)}to{transform:translateX(30vw)}}
+body[data-v=J]{background:linear-gradient(#f3d58b14 1px,transparent 1px) 0 0/100% 24px,linear-gradient(90deg,#f3d58b14 1px,transparent 1px) 0 0/24px 100%,radial-gradient(ellipse at 50% 26%,#0c2417 0,#04120b 38%,#020906 80%)}
+[data-v=J] .top{overflow:hidden;border-bottom:2px solid var(--gold);background:linear-gradient(#f3d58b1f 1px,transparent 1px) 0 0/100% 20px,linear-gradient(90deg,#f3d58b1f 1px,transparent 1px) 0 0/20px 100%,#020a06e6}
+[data-v=J] .nav{gap:0}
+[data-v=J] .nav a{position:relative;border-radius:0;border:1px solid #f3d58b66;margin-left:-1px;background:#07160ecc;padding:9px 16px;color:var(--text)}
+[data-v=J] .nav a[aria-current]{background:linear-gradient(90deg,#5fae6e,#fff5c8,#f3d58b,#fff,#5fae6e);background-size:200% auto;color:#07160e;border-color:#fff;box-shadow:0 0 20px var(--gold);animation:jflow 1.6s linear infinite;z-index:1}
+[data-v=J] .nav a[aria-current]::before{content:"";position:absolute;left:-100vw;right:-100vw;top:50%;height:2px;margin-top:-1px;z-index:-1;background:#fff5c8b0;box-shadow:0 0 10px var(--gold);pointer-events:none}
+[data-v=J] .nav a[aria-current]::after{content:"";position:absolute;left:50%;top:-60px;bottom:-60px;width:2px;margin-left:-1px;z-index:-1;background:#fff;box-shadow:0 0 12px 2px var(--gold);animation:jflare 1s ease-in-out infinite alternate;pointer-events:none}
+[data-v=J] .brandmark{border-radius:3px;border-color:var(--gold);color:var(--gold)}
+[data-v=J] .modesw,[data-v=J] .modesw a,[data-v=J] #sv button{border-radius:2px}
+[data-v=J] .panel,[data-v=J] .stat,[data-v=J] .cta,[data-v=J] .dbtn,[data-v=J] .layer-switch,[data-v=J] .layer-switch button{border-radius:2px}
+[data-v=J] .panel{border-color:#f3d58b55;background:linear-gradient(#f3d58b0d 1px,transparent 1px) 0 0/100% 24px,linear-gradient(90deg,#f3d58b0d 1px,transparent 1px) 0 0/24px 100%,linear-gradient(145deg,rgba(5,24,14,.92),rgba(4,14,9,.86))}
+[data-v=J] h1 em,[data-v=J] h2{background:linear-gradient(90deg,#fff5c8,#f3d58b,#8ed69a,#f3d58b,#fff5c8);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:jflow 4s linear infinite}
+@media(prefers-reduced-motion:reduce){[data-v=J] *{animation:none!important}}
+</style>
 </head>
 <body>
 <header class="top">
  <div class="brand"><span class="brandmark">✦</span> ISBM · OPPORTUNITY NETWORK</div><div class="modesw" role="navigation" aria-label="切換"><a href="index.html" class="on">媒合網站</a><a href="deck.html" class="">簡報</a><a href="lingya.html" class="">陌開研究</a></div>
+ <div id="sv" role="group" aria-label="網站樣式">樣式<button data-sv="L" aria-pressed="true">L　粒子原版</button><button data-sv="J" aria-pressed="false">J　媒合矩陣</button></div>
  <nav class="nav">
   <a href="#network" data-v="network">立體網絡 <b id="cN">16</b></a>
   <a href="#join" data-v="join">加入媒合</a>
@@ -546,6 +566,8 @@ function topFor(p,all,n){return all.filter(x=>x.id!==p.id).map(x=>pair(p,x)).fil
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const API="https://script.google.com/macros/s/AKfycby27GniIKfTbg00VgazfKN5Gnx9-QYpPeJbE5vQdBV2tpUqyG52nFGA7bVS3Qwp-WtS/exec";let tok=null;try{tok=localStorage.getItem("isbm-tok")}catch(e){}
+async function api(body){const r=await fetch(API,{method:"POST",body:JSON.stringify(body),headers:{"Content-Type":"text/plain;charset=utf-8"}});return r.json()}
 let shared=[],local=null,db=null,uid=null,canWrite=null,owner=false,thr=4,mMode="dir",mForm=false,kf="all",selected=null,mode="all";
 try{local=JSON.parse(localStorage.getItem("isbm-me")||"null")}catch(e){}
 const clean=(d,id)=>({id,name:String(d.name||"").slice(0,20),co:String(d.co||"").slice(0,40),ind:String(d.ind||"").slice(0,30),solve:String(d.solve||"").slice(0,160),want:String(d.want||"").slice(0,120),share:String(d.share||"").slice(0,120),kind:KIND[d.kind]?d.kind:"walkin",role:String(d.role||"other"),src:"self"});
@@ -701,13 +723,14 @@ document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{kf=b.dataset.k;p
 function showMine(entry,msg){const p=ALL.find(x=>x.id===entry.id)||profile(entry),top=topFor(p,ALL,6);setTab("mine");
  $("#t-mine").innerHTML=`<div class="bt"><div><div class="tag">YOUR NODE · ${esc(KIND[p.kind])}</div><h3 style="font-size:18px;margin:2px 0">${esc(p.name)} 已進入網絡</h3></div><span class="foot" style="max-width:50%;text-align:right">${esc(msg)}</span></div>
  ${teamFit(p)}<div class="mrows" style="margin-top:10px">${top.length?top.map(mRow).join(""):'<p class="note">還沒有 2 分以上的媒合。把「想認識的人」寫得更具體，例如「室內設計師」「30 人以上企業老闆」。</p>'}</div>
- <div style="margin-top:auto;padding-top:8px"><button class="dbtn" id="cp">複製資料給 ISBM 窗口</button><a class="dbtn" href="#matrix-${esc(p.id)}" style="text-decoration:none;display:inline-block">在矩陣看完整說明</a><a class="dbtn" href="#network" style="text-decoration:none;display:inline-block">在立體網絡看我</a>${db&&p.id===uid?'<button class="dbtn" id="rm">撤下我的資料</button>':""}</div>`;
+ <div style="margin-top:auto;padding-top:8px"><button class="dbtn" id="cp">複製資料給 ISBM 窗口</button><a class="dbtn" href="#matrix-${esc(p.id)}" style="text-decoration:none;display:inline-block">在矩陣看完整說明</a><a class="dbtn" href="#network" style="text-decoration:none;display:inline-block">在立體網絡看我</a>${(db&&p.id===uid)||(!db&&tok&&local&&p.id===local.id)?'<button class="dbtn" id="rm">撤下我的資料</button>':""}</div>`;
  const cp=$("#cp");cp.onclick=async()=>{const t=`【ISBM 登錄】${p.name}｜${p.co}｜${p.ind}\n身分：${KIND[p.kind]}\n能解決：${p.solve}\n想認識：${p.want}\n可分享：${p.share}`;try{await navigator.clipboard.writeText(t);cp.textContent="已複製"}catch(e){cp.textContent="無法複製，請截圖"}};
- const rm=$("#rm");if(rm)rm.onclick=async()=>{try{await db.collection("entries").doc(uid).delete();local=null;try{localStorage.removeItem("isbm-me")}catch(e){}$("#t-mine").innerHTML='<div class="empty"><i></i>已撤下。</div>';renderAll()}catch(e){rm.textContent="撤下失敗"}}}
+ const rm=$("#rm");if(rm)rm.onclick=async()=>{try{if(db)await db.collection("entries").doc(uid).delete();else{const r=await api({action:"remove",id:local.id,token:tok});if(!r.ok)throw 0;shared=shared.filter(x=>x.id!==local.id);tok=null;try{localStorage.removeItem("isbm-tok")}catch(e){}}local=null;try{localStorage.removeItem("isbm-me")}catch(e){}$("#t-mine").innerHTML='<div class="empty"><i></i>已撤下。</div>';renderAll()}catch(e){rm.textContent="撤下失敗"}}}
 async function submitForm(){const f=new FormData($("#fm")),d={};["name","co","ind","solve","want","share","kind","role"].forEach(k=>d[k]=String(f.get(k)||"").trim());
  const proxy=owner&&f.get("proxy");let msg="",entry;
  if(db&&uid&&canWrite!==false){try{const ref=proxy?db.collection("entries").doc():db.collection("entries").doc(uid);d.ts=Date.now();await ref.set(d);entry=clean(d,ref.id);
    msg=proxy?"已代為登錄，大家都看得到。":"已公開到網絡。";if(!proxy){local=entry;try{localStorage.setItem("isbm-me",JSON.stringify(entry))}catch(x){}}}catch(err){canWrite=false}}
+ if(!entry&&!db&&API.startsWith("http")){try{const r=await api({action:"add",entry:d,prev:local&&tok?{id:local.id,token:tok}:null});if(r.ok){entry=clean(d,r.id);shared=shared.filter(x=>!local||x.id!==local.id).concat([entry]);local=entry;tok=r.token;try{localStorage.setItem("isbm-me",JSON.stringify(entry));localStorage.setItem("isbm-tok",tok)}catch(x){}msg="已公開到網絡，大家都看得到。"}}catch(err){}}
  if(!entry){entry=clean(d,"me");local=entry;try{localStorage.setItem("isbm-me",JSON.stringify(entry))}catch(x){}msg="已在此瀏覽器算好；要公開請複製給 ISBM 窗口代登。"}
  renderAll();showMine(entry,msg);if(proxy){$("#fm").reset();step=0;showStep()}}
 showStep();
@@ -758,7 +781,8 @@ recompute();buildCloud();route();resize();requestAnimationFrame(animate);
 if(local)showMine(local,"上次登錄的資料（此瀏覽器）");
 /* ---------- 共享名錄 ---------- */
 const st=$("#st");
-(async()=>{if(!window.claude||!window.claude.use){st.textContent="本機模式・媒合可用，登錄只存在此瀏覽器";return}
+(async()=>{if(!window.claude||!window.claude.use){if(!API.startsWith("http")){st.textContent="本機模式・媒合可用，登錄只存在此瀏覽器";return}
+ try{const r=await (await fetch(API)).json();if(!r.ok)throw 0;shared=r.rows.map(d=>clean(d,d.id));renderAll();st.textContent=`已連線・共 ${ALL.length} 人（新登錄 ${shared.length}）`}catch(e){st.textContent="共享名錄暫時連不上，先顯示內建名單"}return}
  db=await window.claude.use("db");const u=await window.claude.use("user");
  if(u){try{uid=await u.id()}catch(e){}try{canWrite=await u.can("data.write")}catch(e){}try{owner=!!(await u.isOwner())}catch(e){}}
  if(owner)$("#proxyRow").hidden=false;
@@ -768,6 +792,8 @@ const st=$("#st");
  db.collection("entries").onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(t);shared=s.docs.filter(d=>d.exists).map(d=>clean(d.data()||{},d.id));
   renderAll();st.textContent=`已連線・共 ${ALL.length} 人（新登錄 ${shared.length}）`},()=>{clearTimeout(t);st.textContent="共享名錄無法讀取，先顯示內建名單"})})();
 }
+
+{const setSV=v=>{document.body.dataset.v=v;document.querySelectorAll("#sv [data-sv]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sv===v));try{localStorage.setItem("isbm-site-v",v)}catch(e){}};document.addEventListener("click",e=>{const b=e.target.closest("#sv [data-sv]");if(b)setSV(b.dataset.sv)});let v="L";try{v=localStorage.getItem("isbm-site-v")||"L"}catch(e){}setSV(v==="J"?"J":"L")}
 </script>
 </body>
 </html>

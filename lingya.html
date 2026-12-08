@@ -95,8 +95,28 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
 .toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-.modesw{display:flex;gap:2px;padding:3px;border:1px solid rgba(185,237,194,.3);border-radius:99px;background:#04120b;font-size:12px}.modesw a{margin:0;border:0;padding:6px 12px;border-radius:99px;color:#a3b7a6;text-decoration:none;white-space:nowrap}.modesw a.on{background:#ffd84a;color:#231b00;font-weight:800}.swbar{position:sticky;top:0;z-index:30;background:#04120b;display:flex;justify-content:space-between;align-items:center;padding:8px max(3vw,14px);gap:10px;font:800 13px "Hanken Grotesk","Noto Sans TC";color:#e9f1e8;letter-spacing:.06em}.bar-top{top:50px}</style></head><body>
-<div class="swbar"><span>ISBM · 陌開研究</span><div class="modesw" role="navigation" aria-label="切換"><a href="index.html" class="">媒合網站</a><a href="deck.html" class="">簡報</a><a href="lingya.html" class="on">陌開研究</a></div></div>
+.modesw{display:flex;gap:2px;padding:3px;border:1px solid rgba(185,237,194,.3);border-radius:99px;background:#04120b;font-size:12px}.modesw a{margin:0;border:0;padding:6px 12px;border-radius:99px;color:#a3b7a6;text-decoration:none;white-space:nowrap}.modesw a.on{background:#ffd84a;color:#231b00;font-weight:800}.swbar{position:sticky;top:0;z-index:30;background:#04120b;display:flex;justify-content:space-between;align-items:center;padding:8px max(3vw,14px);gap:10px;font:800 13px "Hanken Grotesk","Noto Sans TC";color:#e9f1e8;letter-spacing:.06em}.bar-top{top:50px}
+/* ===== 共用頂欄（三頁一致）===== */
+:root{--gbh:56px}html{scrollbar-gutter:stable}body{padding-top:var(--gbh)!important}
+.gb{position:fixed;top:0;left:0;right:0;height:var(--gbh);z-index:60;display:flex;align-items:center;gap:14px;padding:0 20px;background:#020906f7;border-bottom:1px solid #f3d58b55;font:700 13px/1 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#e9f1e8;letter-spacing:0;box-sizing:border-box}
+.gb *{box-sizing:border-box;letter-spacing:0}
+.gb-brand{flex:0 0 132px;font:900 14px/1 "Noto Sans TC",sans-serif;color:#f3d58b;white-space:nowrap}
+.gb-seg{flex:0 0 auto;display:flex;gap:2px;padding:3px;border:1px solid #f3d58b55;border-radius:99px;background:#04120b}
+.gb-seg a,.gb-seg button{flex:0 0 84px;width:84px;height:32px;display:grid;place-items:center;border:0;border-radius:99px;background:none;color:#a3b7a6;text-decoration:none;font:700 13px/1 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;cursor:pointer;padding:0;margin:0;white-space:nowrap;box-shadow:none;animation:none;opacity:1}
+.gb-seg a.on,.gb-seg button[aria-pressed=true]{background:#f3d58b;color:#231b00}
+.gb-nav{flex:1 1 auto;min-width:0;display:flex;gap:4px;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;color:#a3b7a6;font-weight:700}
+body[data-v=J] .gb,body[data-v=J] .gb-seg,body[data-v=J] .gb-seg a,body[data-v=J] .gb-seg button{border-radius:0!important}
+@media(max-width:860px){.gb{padding:0 8px;gap:6px}.gb-brand{display:none}.gb-seg a,.gb-seg button{flex-basis:62px;width:62px;font-size:12px}.gb-nav{display:none}
+ .gb.has-nav{flex-wrap:wrap;align-content:center;row-gap:4px}.gb.has-nav .gb-nav{display:flex;flex:0 0 100%;order:9;justify-content:flex-start;overflow-x:auto}body.has-nav{--gbh:98px}}
+
+:root{color-scheme:dark;--bg:#04120b;--ink:#e9f1e8;--mute:#a3b7a6;--plane:#1d3a26;--soft:#07160e;--line:rgba(171,220,185,.24);--hi:#f3d58b;--hiInk:#231b00;--ok:#8ed69a;--bad:#ee9eac}
+body{font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:radial-gradient(ellipse at 50% 0,#0c2417 0,#04120b 45%,#020906 100%) fixed}
+.bar-top{top:var(--gbh)}
+body[data-v=J]{--line:rgba(243,213,139,.32);--ok:#f3d58b;background:linear-gradient(#f3d58b1c 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#f3d58b1c 1px,transparent 1px) 0 0/40px 40px,#020906}
+body[data-v=J] *{border-radius:0!important}body[data-v=J] h1{color:#f3d58b}
+@media(max-width:860px){:root{--gbh:98px}}
+</style></head><body>
+<div class="gb has-nav"><span class="gb-brand">ISBM 人脈商機</span><nav class="gb-seg" aria-label="切換頁面"><a href="index.html">媒合網站</a><a href="deck.html">簡報</a><a href="lingya.html" class="on" aria-current="page">陌開研究</a></nav><div class="gb-nav">苓雅與周邊五區陌開名單</div><div class="gb-seg" id="gbs" role="group" aria-label="風格"><button type="button" data-gs="L" aria-pressed="true">粒子</button><button type="button" data-gs="J" aria-pressed="false">媒合矩陣</button></div></div>
 <div class="wrap">
 <header>
 <h1>苓雅與周邊五區陌開名單</h1>
@@ -295,4 +315,5 @@ if(window.claude&&claude.use)claude.use('db').then(d=>{if(!d)return;db=d;
     tags=Object.assign({},tags,n);if(!cur&&R.length)render()},()=>{});
 }).catch(()=>{});
 }
-</script></body></html>
+</script><script>(function(){var K="isbm-style";function set(v){document.body.dataset.v=v;document.querySelectorAll("#gbs [data-gs]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.gs===v)});try{localStorage.setItem(K,v)}catch(e){}if(window.onIsbmStyle)window.onIsbmStyle(v)}document.addEventListener("click",function(e){var b=e.target.closest("#gbs [data-gs]");if(b)set(b.dataset.gs)});var v="L";try{v=localStorage.getItem(K)||"L"}catch(e){}set(v==="J"?"J":"L")})();</script>
+</body></html>

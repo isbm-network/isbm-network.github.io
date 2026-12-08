@@ -379,12 +379,28 @@ body[data-fx][data-c="6"]{--g1:#777;--g2:#fff;--g3:#d9d9d9;--g4:#fff;--g5:#ff3b3
 [data-v=L] .sec.cur .si button[aria-current]{border-color:var(--g2);background:color-mix(in srgb,var(--g3) 18%,var(--b0));color:var(--g4);font-weight:800;box-shadow:0 0 14px color-mix(in srgb,var(--gl) 60%,transparent);animation:gather .7s cubic-bezier(.3,1.6,.5,1)}
 [data-v=L] .page{animation:gather .6s ease-out}
 [data-v=L] .nd.on{box-shadow:0 0 0 2px var(--g2),0 0 26px var(--gl)}
+
+/* ===== 共用頂欄（三頁一致）===== */
+:root{--gbh:56px}html{scrollbar-gutter:stable}body{padding-top:var(--gbh)!important}
+.gb{position:fixed;top:0;left:0;right:0;height:var(--gbh);z-index:60;display:flex;align-items:center;gap:14px;padding:0 20px;background:#020906f7;border-bottom:1px solid #f3d58b55;font:700 13px/1 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#e9f1e8;letter-spacing:0;box-sizing:border-box}
+.gb *{box-sizing:border-box;letter-spacing:0}
+.gb-brand{flex:0 0 132px;font:900 14px/1 "Noto Sans TC",sans-serif;color:#f3d58b;white-space:nowrap}
+.gb-seg{flex:0 0 auto;display:flex;gap:2px;padding:3px;border:1px solid #f3d58b55;border-radius:99px;background:#04120b}
+.gb-seg a,.gb-seg button{flex:0 0 84px;width:84px;height:32px;display:grid;place-items:center;border:0;border-radius:99px;background:none;color:#a3b7a6;text-decoration:none;font:700 13px/1 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;cursor:pointer;padding:0;margin:0;white-space:nowrap;box-shadow:none;animation:none;opacity:1}
+.gb-seg a.on,.gb-seg button[aria-pressed=true]{background:#f3d58b;color:#231b00}
+.gb-nav{flex:1 1 auto;min-width:0;display:flex;gap:4px;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;color:#a3b7a6;font-weight:700}
+body[data-v=J] .gb,body[data-v=J] .gb-seg,body[data-v=J] .gb-seg a,body[data-v=J] .gb-seg button{border-radius:0!important}
+@media(max-width:860px){.gb{padding:0 8px;gap:6px}.gb-brand{display:none}.gb-seg a,.gb-seg button{flex-basis:62px;width:62px;font-size:12px}.gb-nav{display:none}
+ .gb.has-nav{flex-wrap:wrap;align-content:center;row-gap:4px}.gb.has-nav .gb-nav{display:flex;flex:0 0 100%;order:9;justify-content:flex-start;overflow-x:auto}body.has-nav{--gbh:98px}}
+header{top:var(--gbh)}
+main{padding-top:2px;padding-bottom:2px}
+@media(max-width:860px){:root{--gbh:98px}}
 </style>
 </head>
 <body data-g="1">
+<div class="gb has-nav"><span class="gb-brand">ISBM 人脈商機</span><nav class="gb-seg" aria-label="切換頁面"><a href="index.html">媒合網站</a><a href="deck.html" class="on" aria-current="page">簡報</a><a href="lingya.html">陌開研究</a></nav><div class="gb-nav">ISBM 共同主軸提案</div><div class="gb-seg" id="gbs" role="group" aria-label="風格"><button type="button" data-gs="L" aria-pressed="true">粒子</button><button type="button" data-gs="J" aria-pressed="false">媒合矩陣</button></div></div>
 <header>
- <div class="top"><b>ISBM 共同主軸提案</b><span class="cap" id="cap"></span>
-  <div id="vs" role="group" aria-label="課綱樣式">樣式<button data-v="A" aria-pressed="false">A<span>　捷運站牌</span></button><button data-v="B" aria-pressed="false">B<span>　航班看板</span></button><button data-v="C" aria-pressed="false">C<span>　電路板</span></button><button data-v="D" aria-pressed="false">D<span>　霓虹招牌</span></button><button data-v="E" aria-pressed="false">E<span>　雜誌大字報</span></button><button data-v="F" aria-pressed="false">F<span>　金焰爆發</span></button><button data-v="G" aria-pressed="false">G<span>　嘉年華煙火</span></button><button data-v="H" aria-pressed="false">H<span>　突破次元</span></button><button data-v="I" aria-pressed="false">I<span>　星座連線</span></button><button data-v="J" aria-pressed="false">J<span>　媒合矩陣</span></button><button data-v="K" aria-pressed="false">K<span>　雷達掃描</span></button><button data-v="L" aria-pressed="false">L<span>　粒子匯聚</span></button></div><div id="cs" role="group" aria-label="色系">色系<button data-c="1" title="鎏金深藍" aria-label="鎏金深藍" aria-pressed="false" style="--s1:#c9962c;--s2:#17283d"></button><button data-c="2" title="媒合網站色" aria-label="媒合網站色" aria-pressed="false" style="--s1:#f3d58b;--s2:#102115"></button><button data-c="3" title="五站彩虹" aria-label="五站彩虹" aria-pressed="false" style="--s1:#ff6b5b;--s2:#4fb6ff"></button><button data-c="4" title="烈焰紅橘" aria-label="烈焰紅橘" aria-pressed="false" style="--s1:#ff6a00;--s2:#4a1c10"></button><button data-c="5" title="霓虹青洋紅" aria-label="霓虹青洋紅" aria-pressed="false" style="--s1:#00f0ff;--s2:#ff00d4"></button><button data-c="6" title="黑白＋紅點" aria-label="黑白＋紅點" aria-pressed="false" style="--s1:#f2f2f2;--s2:#ff3b30"></button><em id="csn"></em><span id="ver">簡報 V4・12/08</span></div><div class="sw"><a href="index.html">媒合網站</a><a class="on" aria-current="page">簡報</a><a href="lingya.html">陌開研究</a></div></div>
+ <div hidden><span id="cap"></span><span id="csn"></span></div>
  <nav id="ol" aria-label="課綱"></nav>
 </header>
 <main id="main"></main>
@@ -720,7 +736,7 @@ function fxLoop(){requestAnimationFrame(fxLoop);const v=document.body.dataset.v;
   x.globalCompositeOperation="source-over"}
  x.globalAlpha=1}
 requestAnimationFrame(fxLoop);
-function setV(v){document.body.dataset.v=v;if("FGHIJKL".includes(v))document.body.dataset.fx="1";else delete document.body.dataset.fx;let c0=null;try{c0=localStorage.getItem("isbm-c")}catch(e){}setC(c0||("IJKL".includes(v)?"2":"1"));document.querySelectorAll("#vs [data-v]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));try{localStorage.setItem("isbm-v",v)}catch(e){}setTimeout(place,60);setTimeout(place,500)}
+function setV(v){document.body.dataset.v=v;if("FGHIJKL".includes(v))document.body.dataset.fx="1";else delete document.body.dataset.fx;setC("2");document.querySelectorAll("#vs [data-v]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));try{localStorage.setItem("isbm-v",v)}catch(e){}setTimeout(place,60);setTimeout(place,500)}
 document.addEventListener("click",e=>{const t=e.target;let b;
  if(b=t.closest("#vs [data-v]")){setV(b.dataset.v);return}
  if(b=t.closest(".sh")){go(P.findIndex(x=>x.g===+b.dataset.g));return}
@@ -733,8 +749,9 @@ addEventListener("keydown",e=>{if(e.target.matches("input"))return;if(e.key==="A
 addEventListener("hashchange",()=>{const i=idx[location.hash.slice(1)];if(i!=null&&i!==cur)go(i)});
 addEventListener("resize",place);addEventListener("load",()=>setTimeout(place,300));
 go(idx[location.hash.slice(1)]??0);
-let v0="A";try{v0=localStorage.getItem("isbm-v")||"A"}catch(e){}setV(v0);
+window.onIsbmStyle=v=>setV(v);
 }
 </script>
+<script>(function(){var K="isbm-style";function set(v){document.body.dataset.v=v;document.querySelectorAll("#gbs [data-gs]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.gs===v)});try{localStorage.setItem(K,v)}catch(e){}if(window.onIsbmStyle)window.onIsbmStyle(v)}document.addEventListener("click",function(e){var b=e.target.closest("#gbs [data-gs]");if(b)set(b.dataset.gs)});var v="L";try{v=localStorage.getItem(K)||"L"}catch(e){}set(v==="J"?"J":"L")})();</script>
 </body>
 </html>

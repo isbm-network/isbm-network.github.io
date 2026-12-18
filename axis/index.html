@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ISBM 共同主軸提案｜一起推同一個產品</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="商會共同主軸提案網頁：會員一起推同一個產品「AI 幫中小企業優化簡報與工作流」，專注 SEO、AEO、GEO，人人有保底課可以給學員，再接回自己的專業。首頁一畫面看重點與會議三件事，內容頁五站十頁可點可操作。墨綠黑底配金色的媒合網路風格，手機直橫式都不捲動。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE 給會員看的提案：短句、白話。IDEA 一個個散開的光點，最後都連到同一個金色產品。
+   PICTURE 媒合網路＋訊號塔共振課綱。COLOUR 媒合網站墨綠黑＋薄荷綠＋金。LAYOUT 100dvh 一畫面，放不下就左右翻。 */
+:root{--bg:#020d08;--bg2:#05251a;--mint:#3ddc97;--mint2:#9af5cf;--au:#f5c451;--au2:#ffe39a;--tx:#ecfff5;--mu:#a8cdbb;--line:rgba(61,220,151,.28);--glass:rgba(6,40,27,.62)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-family:Inter,"Noto Sans TC",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+mark{background:linear-gradient(transparent 55%,rgba(245,196,81,.45) 55%);color:var(--au2);padding:0 .1em}
+#bg{position:fixed;inset:0;z-index:0}
+.view{position:fixed;inset:0;z-index:1;display:none;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.view.on{display:flex}
+.zh{font-family:"Noto Sans TC",sans-serif}
+.num{font-family:Inter,sans-serif;font-weight:900;font-variant-numeric:tabular-nums}
+.brand{display:flex;align-items:center;gap:.5em;font-weight:900;letter-spacing:.06em;font-size:13px}
+.brand i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,var(--au) 0 30%,transparent 32%),conic-gradient(var(--mint),#0a5,var(--mint));box-shadow:0 0 12px var(--mint)}
+.pill{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);border-radius:999px;padding:.45em .95em;font-size:13px;font-weight:700;white-space:nowrap}
+.pill.gold{border-color:var(--au);color:#1a1200;background:linear-gradient(90deg,var(--au),var(--au2));box-shadow:0 0 18px rgba(245,196,81,.45)}
+.tag{position:fixed;right:8px;bottom:6px;z-index:5;font-size:10px;color:rgba(168,205,187,.55)}
+
+/* ---------- 首頁 ---------- */
+#home{padding:12px clamp(14px,3vw,40px) 14px;gap:clamp(6px,1.6vh,16px)}
+.hbar{display:flex;justify-content:space-between;align-items:center}
+.hgrid{flex:1;min-height:0;display:grid;grid-template-rows:auto auto 1fr auto;gap:clamp(8px,1.8vh,18px)}
+.kick{font-size:clamp(12px,1.6vh,15px);color:var(--mint2);font-weight:700;letter-spacing:.08em}
+.hero h1{font-family:"Noto Sans TC";font-weight:900;font-size:clamp(34px,min(10.5vw,8.2vh),104px);line-height:1.05;margin:.12em 0 .18em;text-shadow:0 0 30px rgba(61,220,151,.35)}
+.hero h1 b{color:var(--au);text-shadow:0 0 26px rgba(245,196,81,.6)}
+.hero p{font-size:clamp(14px,2vh,19px);color:var(--mu);line-height:1.5}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nb{border:1px solid var(--line);border-radius:16px;background:var(--glass);padding:clamp(6px,1.2vh,14px) 10px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.nb .num{display:block;font-size:clamp(30px,min(9vw,7vh),76px);line-height:1;color:var(--au)}
+.nb:nth-child(2) .num{color:var(--mint)}
+.nb small{display:block;margin-top:.35em;font-size:clamp(11px,1.5vh,14px);color:var(--mu);font-weight:700}
+.hmap{position:relative;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.hmap .lab{font-size:12px;color:var(--mu);margin-bottom:6px}
+.route{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;align-items:center}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:calc(50% - 10px);height:3px;background:linear-gradient(90deg,var(--mint),var(--au));box-shadow:0 0 12px var(--mint);border-radius:3px}
+.stop{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.stop .dot{width:clamp(40px,min(13vw,8vh),76px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(17px,3vh,30px);background:radial-gradient(circle at 35% 30%,#1d7a55,#04281b);border:2px solid var(--mint);box-shadow:0 0 0 5px rgba(61,220,151,.1),0 0 22px rgba(61,220,151,.5);transition:.25s}
+.stop:nth-child(5) .dot{border-color:var(--au);box-shadow:0 0 0 5px rgba(245,196,81,.12),0 0 24px rgba(245,196,81,.6)}
+.stop:hover .dot,.stop:focus-visible .dot{transform:scale(1.1)}
+.stop span{font-size:clamp(11px,1.6vh,15px);font-weight:700;text-align:center}
+.pop{position:absolute;left:0;right:0;bottom:calc(100% - 20px);margin:auto;max-width:420px;border:1px solid var(--au);background:rgba(3,22,14,.96);border-radius:16px;padding:14px 16px;display:none;z-index:4;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.pop.on{display:block;animation:up .25s}
+.pop h3{font-family:"Noto Sans TC";font-weight:900;font-size:19px;margin-bottom:4px}
+.pop p{color:var(--mu);font-size:14px;line-height:1.5;margin-bottom:10px}
+.pop .row{display:flex;gap:8px;justify-content:flex-end}
+.act{border:1px solid var(--line);border-radius:16px;background:var(--glass);padding:clamp(8px,1.4vh,14px) 12px}
+.act h4{font-size:13px;color:var(--mint2);margin-bottom:6px;letter-spacing:.05em}
+.chk{display:flex;align-items:center;gap:8px;font-size:clamp(13px,1.8vh,16px);padding:3px 0;cursor:pointer;line-height:1.35}
+.chk input{appearance:none;flex:0 0 20px;height:20px;border-radius:6px;border:2px solid var(--mint);display:grid;place-items:center}
+.chk input:checked{background:var(--mint)}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid #022;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.act .row{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.act .row em{font-style:normal;font-size:12px;color:var(--mu)}
+@media (orientation:landscape) and (min-width:640px){
+ .hgrid{grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr auto;column-gap:clamp(14px,3vw,48px)}
+ .hero{grid-column:1;grid-row:1/3;align-self:center}
+ .nums{grid-column:1;grid-row:3}
+ .hmap{grid-column:2;grid-row:1/3}
+ .act{grid-column:2;grid-row:3}
+}
+@media (orientation:landscape) and (min-height:600px){
+ .hero h1{font-size:clamp(48px,min(7.5vw,13vh),150px)}
+ .stop .dot{width:clamp(56px,min(7vw,11vh),110px);font-size:clamp(22px,4vh,40px)}
+ .stop span{font-size:clamp(14px,2vh,20px)}
+ .nums{align-self:end}
+}
+@media (orientation:landscape) and (max-height:500px){
+ .hero h1{font-size:clamp(28px,11vh,54px)}
+ .nb .num{font-size:clamp(24px,9vh,40px)}
+ .stop .dot{width:clamp(34px,11vh,50px)}
+ .act h4{display:none}
+ .chk{font-size:12px;padding:1px 0}
+}
+
+/* ---------- 內容頁 ---------- */
+#deck{display:none}
+#deck.on{display:grid;grid-template-rows:auto auto 1fr auto;grid-template-columns:100%}
+.dbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 4px}
+.dbar .r{display:flex;gap:6px}
+.syl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px 10px 8px;border-bottom:1px solid var(--line)}
+.syl::before{content:"";position:absolute;left:10%;right:10%;top:calc(4px + var(--dot)/2);height:2px;background:var(--line)}
+.syl .fill{position:absolute;left:10%;top:calc(4px + var(--dot)/2 - 1px);height:4px;background:linear-gradient(90deg,var(--mint),var(--au));box-shadow:0 0 12px var(--mint);border-radius:4px;transition:width .5s}
+.syl{--dot:clamp(30px,5.2vh,46px)}
+.col{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.tile .n{position:relative;z-index:1;width:var(--dot);height:var(--dot);border-radius:50%;display:grid;place-items:center;font-family:Inter;font-weight:900;font-size:calc(var(--dot)*.44);background:#04281b;border:2px solid rgba(61,220,151,.55);transition:.3s}
+.tile .t{font-size:clamp(11px,1.6vh,14px);font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.col.seen .tile .n{border-color:var(--mint);color:var(--mint)}
+.col.cur .tile .n{background:radial-gradient(circle,var(--au2),var(--au));color:#1a1200;border-color:var(--au2);box-shadow:0 0 0 4px rgba(245,196,81,.2),0 0 24px var(--au)}
+.col.cur .tile .t{color:var(--au2)}
+.subs{display:flex;flex-direction:column;gap:3px;width:100%;align-items:center}
+.sp{font-size:clamp(10px,1.35vh,12.5px);padding:2px 6px;border-radius:999px;border:1px solid transparent;color:var(--mu);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.sp.cur{color:#1a1200;background:var(--au);font-weight:900;box-shadow:0 0 12px rgba(245,196,81,.6)}
+.sp.seen:not(.cur){color:var(--mint2);border-color:var(--line)}
+.beacon{position:absolute;z-index:2;width:var(--dot);height:var(--dot);pointer-events:none;transition:left .55s cubic-bezier(.6,-0.3,.3,1.4),top .55s}
+.beacon i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--au);animation:ring 1.8s infinite}
+.beacon i:nth-child(2){animation-delay:.6s}.beacon i:nth-child(3){animation-delay:1.2s}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(2.4);opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stage{position:relative;min-height:0;display:flex;flex-direction:column;padding:clamp(8px,1.6vh,18px) clamp(12px,3vw,40px) 6px;gap:clamp(6px,1.2vh,12px)}
+.stage.zoom{position:fixed;inset:0;z-index:30;background:radial-gradient(ellipse at 50% 0,#073826,var(--bg) 70%);padding:56px clamp(14px,4vw,60px) 16px}
+.zx{display:none;position:absolute;top:10px;right:12px;z-index:31}
+.stage.zoom .zx{display:block}
+.hd{animation:up .35s}
+.hd .k{font-size:clamp(11px,1.5vh,14px);color:var(--mint2);font-weight:700;letter-spacing:.08em}
+.hd h2{font-family:"Noto Sans TC";font-weight:900;font-size:clamp(20px,min(6vw,4.4vh),48px);line-height:1.15;margin:.15em 0 .2em}
+.hd p{font-size:clamp(13px,1.9vh,18px);color:var(--mu);line-height:1.5}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(6px,1.2vh,14px);animation:up .4s}
+.vis{position:relative;flex:1;min-height:0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,rgba(8,52,35,.55),rgba(2,16,10,.55));overflow:hidden;display:flex;flex-direction:column}
+.vis>svg{width:100%;height:100%;display:block}
+.flip svg{width:clamp(26px,6vh,56px);height:auto}
+.vtools{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
+.cards{flex:0 0 auto;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(88%,340px);scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;background:var(--glass);padding:10px 12px}
+.card b{display:block;font-size:clamp(13px,1.8vh,16px);margin-bottom:3px;color:var(--au2)}
+.card span{font-size:clamp(12px,1.6vh,14.5px);color:var(--mu);line-height:1.45;display:block}
+.dots{display:flex;gap:5px;justify-content:center}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--au);width:16px;border-radius:4px}
+.foot{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 10px;gap:8px}
+.foot .c{font-size:12px;color:var(--mu)}
+.demo{position:absolute;right:10px;top:8px;font-size:10px;color:var(--mu);border:1px dashed var(--line);border-radius:6px;padding:1px 6px;z-index:2}
+/* 互動元件 */
+.grid2{display:grid;gap:8px;padding:10px;flex:1;min-height:0}
+.opt{border:1px solid var(--line);border-radius:14px;background:rgba(3,25,16,.7);padding:8px 10px;text-align:left;transition:.25s;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.opt .o1{font-weight:900;font-size:clamp(14px,2vh,19px)}
+.opt .o2{font-size:clamp(11px,1.5vh,13.5px);color:var(--mu);margin-top:2px}
+.opt.on{border-color:var(--au);background:rgba(245,196,81,.12);box-shadow:0 0 20px rgba(245,196,81,.25)}
+.out{border-top:1px solid var(--line);padding:10px 14px;font-size:clamp(13px,1.9vh,17px);line-height:1.5;min-height:3.4em}
+.out b{color:var(--au2)}
+.flip{perspective:900px;cursor:pointer;min-height:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .bk{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;border:1px solid var(--line);padding:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;background:rgba(3,25,16,.8)}
+.flip .bk{transform:rotateY(180deg);border-color:var(--au);background:rgba(40,30,4,.85)}
+.flip .big{font-family:Inter;font-weight:900;font-size:clamp(24px,5vh,52px);color:var(--mint)}
+.flip:nth-child(2) .big{color:var(--au)}
+.flip:nth-child(3) .big{color:#7fd8ff}
+.flip .s{font-size:clamp(12px,1.7vh,15px);color:var(--mu);line-height:1.4}
+.flip .bk .s{color:var(--tx)}
+.steps{display:flex;flex-direction:column;gap:6px;padding:10px 12px;flex:1;min-height:0;justify-content:center}
+.counter{display:flex;align-items:center;gap:12px;padding:8px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.counter .num{font-size:clamp(26px,5vh,46px);color:var(--au);line-height:1}
+.counter input{flex:1;min-width:120px;accent-color:var(--mint)}
+.counter small{color:var(--mu);font-size:12px}
+@media (orientation:landscape){
+ .body{flex-direction:row}
+ .vis{flex:1.5}
+ .side{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;justify-content:center}
+ .side .card{flex:0 0 100%}
+}
+@media (orientation:portrait){.side{display:flex;flex-direction:column;gap:6px}}
+/* 手機橫式：課綱改到左邊直排 */
+@media (orientation:landscape) and (max-height:500px){
+ #deck.on{grid-template-columns:min(30%,250px) 1fr;grid-template-rows:auto 1fr auto}
+ .dbar{grid-column:1/3}
+ .syl{grid-column:1;grid-row:2/4;grid-template-columns:1fr;grid-auto-rows:1fr;border-bottom:0;border-right:1px solid var(--line);--dot:30px;padding:2px 8px 8px}
+ .syl::before,.syl .fill{display:none}
+ .col{flex-direction:row;align-items:center;gap:6px}
+ .tile{flex-direction:row;gap:5px;flex:0 0 auto}
+ .tile .t{font-size:12px;max-width:74px}
+ .subs{flex-direction:row;flex-wrap:wrap;width:auto;gap:2px}
+ .sp{font-size:10.5px;padding:1px 5px}
+ .stage{grid-column:2;grid-row:2;padding:4px 12px}
+ .foot{grid-column:2;grid-row:3;padding:2px 12px 6px}
+ .hd h2{font-size:clamp(17px,6.2vh,26px)}
+ .hd p{font-size:12px}
+ .hd .k{display:none}
+ .card{padding:6px 10px}
+}
+@media (orientation:landscape) and (min-height:600px){.cards{flex-direction:column;overflow:visible}.side .card{flex:0 0 auto}.dots{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<!-- ========== 首頁 ========== -->
+<section id="home" class="view" aria-label="首頁">
+ <div class="hbar"><div class="brand"><i></i>ISBM 共同主軸提案</div><a class="pill gold" href="#p1-1">看完整提案 →</a></div>
+ <div class="hgrid">
+  <div class="hero">
+   <div class="kick">有了媒合網站，然後呢？</div>
+   <h1>一起推<br><b>同一個產品</b></h1>
+   <p>AI 幫中小企業做簡報、順工作流。<mark>人人有保底可以教</mark>，再接回自己的專業。</p>
+  </div>
+  <div class="nums">
+   <div class="nb"><span class="num">1</span><small>個共同產品</small></div>
+   <div class="nb"><span class="num">3</span><small>SEO · AEO · GEO</small></div>
+   <div class="nb"><span class="num" id="hN">1,560</span><small>篇問答／年</small></div>
+  </div>
+  <div class="hmap">
+   <div class="lab">五站路線，點一站看重點</div>
+   <div class="route" id="route"></div>
+   <div class="pop" id="pop" role="dialog"><h3 id="popT"></h3><p id="popP"></p><div class="row"><button class="pill" id="popX">關閉</button><a class="pill gold" id="popA" href="#p1-1">看這一站 →</a></div></div>
+  </div>
+  <div class="act">
+   <h4>這次會議要決定的三件事</h4>
+   <div id="hDecide"></div>
+   <div class="row"><button class="pill gold" id="copyH">複製會議議程</button><em id="hMsg"></em></div>
+  </div>
+ </div>
+</section>
+
+<!-- ========== 內容頁 ========== -->
+<section id="deck" class="view" aria-label="完整提案">
+ <div class="dbar"><a class="pill" href="#home">← 首頁</a><div class="brand"><i></i>ISBM <small style="font-weight:500;color:var(--mu);letter-spacing:0">提案 V1</small></div><div class="r"><button class="pill" id="zoomB" aria-label="放大工作區">⤢ 放大</button></div></div>
+ <nav class="syl" id="syl" aria-label="課綱"><div class="fill" id="fill"></div><div class="beacon" id="beacon"><i></i><i></i><i></i></div></nav>
+ <main class="stage" id="stage"><button class="pill zx" id="zoomX">✕ 縮小</button><div class="hd" id="hd"></div><div class="body" id="body"></div></main>
+ <div class="foot"><button class="pill" id="prev">‹ 上一頁</button><span class="c num" id="pc"></span><button class="pill gold" id="next">下一頁 ›</button></div>
+</section>
+
+<script>
+(()=>{
+const KEY='isbm_axis_v1';
+let S={decide:[0,0,0],steps:[0,0,0,0],seen:{},people:30};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const DECIDE=['主軸：大家一起推「AI 簡報・工作流優化」這一個產品','每人每週交 1 個客戶問過的問題（做成問答與短片）','高雄影響力分會先試辦一班保底課'];
+
+const ST=[
+ {n:'然後呢',pop:'媒合網站有了，大家看得到彼此；但每個人還是不知道自己每週該努力什麼。',subs:['上次講到','沒講到']},
+ {n:'同一個產品',pop:'不再各推各的：30 人一起推「AI 幫中小企業優化簡報、提升工作流」。',subs:['為什麼','產品']},
+ {n:'被找到',pop:'專注 SEO、AEO、GEO：讓 Google 和 AI 回答都找得到我們。',subs:['三種搜尋','每週一件']},
+ {n:'保底',pop:'每個人都有同一份保底可以交給學員，不會教課也能帶。',subs:['保底包','學員飛輪']},
+ {n:'接專業',pop:'學員信任你之後，再接回你自己的專業。這次會議定三件事。',subs:['你的專業','這次決定']}
+];
+const PAGES=[]; ST.forEach((s,i)=>s.subs.forEach((x,j)=>PAGES.push({id:`p${i+1}-${j+1}`,s:i,j})));
+
+/* ---------- 每頁內容 ---------- */
+const svgNS='http://www.w3.org/2000/svg';
+const ICON={
+ search:'<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg>',
+ answer:'<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>',
+ ai:'<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg>'
+};
+const R={
+'p1-1':{k:'1 痛點 · 上次講到',t:'媒合網站有了，大家看得到彼此',p:'上次講到痛點、媒合網站、Power Team。<mark>但看得到，不等於知道自己要做什麼。</mark>',
+ vis:()=>`<svg id="net" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet"></svg><div class="vtools"><button class="pill gold" id="q">然後呢？</button></div>`,
+ cards:[['已經有','媒合網站：會員、來賓、自來客都能登記，看得到誰能幫誰。'],['已經有','Power Team：服務同一群客戶的人互相介紹。'],['還缺','每個人每週可以努力的「同一件事」。']],
+ on(){const g=$('#net');const P=[];for(let i=0;i<12;i++){const a=i/12*Math.PI*2;P.push([200+Math.cos(a)*(120+(i%2)*30),110+Math.sin(a)*(70+(i%3)*8)])}
+  let h='';P.forEach((a,i)=>P.forEach((b,j)=>{if(j>i&&(j-i)%4==1)h+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="rgba(61,220,151,.35)"/>`}));
+  P.forEach((a,i)=>h+=`<circle cx="${a[0]}" cy="${a[1]}" r="7" fill="#3ddc97"/><text class="qm" x="${a[0]}" y="${a[1]-13}" text-anchor="middle" font-size="16" font-weight="900" fill="#f5c451" opacity="0">?</text>`);
+  h+=`<text id="qt" x="200" y="116" text-anchor="middle" font-size="18" font-weight="900" fill="#ecfff5">17 人・51 組可能媒合</text>`;g.innerHTML=h;
+  let on=0;$('#q').onclick=()=>{on^=1;g.querySelectorAll('.qm').forEach((t,i)=>{t.style.transition=`opacity .3s ${i*50}ms`;t.setAttribute('opacity',on?1:0)});$('#qt').textContent=on?'每個人：我這週要做什麼？':'17 人・51 組可能媒合';$('#q').textContent=on?'看回網路':'然後呢？'}}},
+'p1-2':{k:'1 痛點 · 沒講到',t:'專業太分散，力氣用不到一起',p:'保險、裝潢、會計、設計…<mark>各推各的，聲量都小。</mark>按「對齊」看看。',
+ vis:()=>`<div class="grid2" id="arr" style="grid-template-columns:repeat(3,1fr)"></div><div class="out" id="ao">6 個方向 → 每個聲量都只有 <b>1</b></div><div class="vtools" style="top:8px;bottom:auto;right:10px;left:auto"><button class="pill gold" id="al">對齊</button></div>`,
+ cards:[['現在','每人推自己的產品，介紹要靠運氣。'],['問題','新來的人看不出「加入後我能一起做什麼」。'],['要的','一個人人都能出力、也都用得上的共同方向。']],
+ on(){const L=['保險','裝潢','會計','設計','餐飲','人資'];const A=[200,35,120,300,250,80];$('#arr').innerHTML=L.map((l,i)=>`<div class="opt" style="align-items:center"><svg viewBox="0 0 40 40" width="40" height="40" style="transition:transform .7s ${i*80}ms;transform:rotate(${A[i]}deg)"><path d="M6 20h24M22 12l8 8-8 8" fill="none" stroke="#3ddc97" stroke-width="4" stroke-linecap="round"/></svg><span class="o1">${l}</span></div>`).join('');
+  let on=0;$('#al').onclick=()=>{on^=1;$('#arr').querySelectorAll('svg').forEach((s,i)=>s.style.transform=`rotate(${on?0:A[i]}deg)`);$('#ao').innerHTML=on?'同一個方向 → 聲量 <b>×6</b>，客戶一次看到 6 種專業':'6 個方向 → 每個聲量都只有 <b>1</b>';$('#al').textContent=on?'散開':'對齊'}}},
+'p2-1':{k:'2 同一個產品 · 為什麼',t:'大家一起推同一個產品',p:'<mark>一個產品，人人都能推、人人自己也用得上。</mark>按「聚焦」。',
+ vis:()=>`<svg id="fx" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet"></svg><div class="vtools"><button class="pill gold" id="fb">聚焦</button></div>`,
+ cards:[['每家都需要','中小企業每週都在做簡報、報價、流程表。'],['自己也用得上','會員先用 AI 改自己的簡報，就有案例可以講。'],['有現成教材','「AI 取代傳統辦公文件 PPT」課程已經在教。']],
+ on(){const g=$('#fx');let h=`<line x1="200" y1="110" x2="200" y2="110" stroke="#f5c451" stroke-width="0"/>`;const D=[];for(let i=0;i<30;i++){const x=20+Math.random()*360,y=15+Math.random()*190;D.push([x,y]);h+=`<line class="ln" x1="${x}" y1="${y}" x2="${x}" y2="${y}" stroke="rgba(245,196,81,.5)"/><circle class="dt" cx="${x}" cy="${y}" r="5" fill="#3ddc97"/>`}
+  h+=`<circle cx="200" cy="110" r="26" fill="url(#gg)"/><defs><radialGradient id="gg"><stop offset="0" stop-color="#ffe39a"/><stop offset="1" stop-color="#f5c451"/></radialGradient></defs><text x="200" y="106" text-anchor="middle" font-size="11" font-weight="900" fill="#1a1200">AI 簡報</text><text x="200" y="120" text-anchor="middle" font-size="11" font-weight="900" fill="#1a1200">工作流</text>`;g.innerHTML=h;
+  let on=0;$('#fb').onclick=()=>{on^=1;g.querySelectorAll('.ln').forEach((l,i)=>{l.style.transition=`all .6s ${i*25}ms`;l.setAttribute('x2',on?200:D[i][0]);l.setAttribute('y2',on?110:D[i][1])});$('#fb').textContent=on?'散開':'聚焦'}}},
+'p2-2':{k:'2 同一個產品 · 產品',t:'AI 幫中小企業優化簡報、提升工作流',p:'三層台階，<mark>先免費體驗，再保底課，最後接專業。</mark>點一層。',
+ vis:()=>`<span class="demo">範例</span><div class="grid2" id="tier" style="grid-template-columns:repeat(3,1fr);align-items:end"></div><div class="out" id="to"></div>`,
+ cards:[['對學員','簡報變好看、例行工作少一步。'],['對會員','多一個人人能開口的話題，自然接到自己的客戶。'],['對分會','同一個產品，外人一看就知道 ISBM 在做什麼。']],
+ on(){const T=[['①','免費體驗','30 分鐘','用 AI 把學員自己的一頁簡報改成網頁，當場看到前後差別。','40%'],['②','保底課','2 小時','照同一份教材上課：AI 取代 PPT＋一張工作流圖。每位會員都能帶。','70%'],['③','接專業','客製','依學員的行業，接到會員自己的專業服務。','100%']];
+  $('#tier').innerHTML=T.map((t,i)=>`<button class="opt" data-i="${i}" style="height:${t[4]}"><span class="num" style="font-size:clamp(20px,4vh,36px);color:var(--au)">${t[0]}</span><span class="o1">${t[1]}</span><span class="o2">${t[2]}</span></button>`).join('');
+  const pick=i=>{$('#tier').querySelectorAll('.opt').forEach((b,k)=>b.classList.toggle('on',k==i));$('#to').innerHTML=`<b>${T[i][1]}</b>：${T[i][3]}`};
+  $('#tier').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(0)}},
+'p3-1':{k:'3 被找到 · 三種搜尋',t:'讓客戶在三個地方都找得到',p:'<mark>專注 SEO、AEO、GEO。</mark>點卡片翻面看做法。',
+ vis:()=>`<div class="grid2" style="grid-template-columns:repeat(3,1fr)">${[['SEO','search','Google 搜尋排前面','標題用客戶的問法，一個問題一篇。'],['AEO','answer','直接被當成答案','第一句就回答，下面放常問問答。'],['GEO','ai','AI 回答時引用你','寫清楚數字、來源、誰做的，AI 才敢引用。']].map(x=>`<div class="flip"><div class="in"><div class="f">${ICON[x[1]]}<span class="big">${x[0]}</span><span class="s">${x[2]}</span></div><div class="bk"><span class="big" style="font-size:clamp(18px,3vh,28px)">${x[0]} 做法</span><span class="s">${x[3]}</span></div></div></div>`).join('')}</div>`,
+ cards:[['為什麼三個一起','有人用 Google 找，越來越多人直接問 ChatGPT、Gemini。'],['同一篇文章','一篇寫好的問答，三種搜尋都吃得到。'],['共用網站','文章都放在 ISBM 網站，大家的力氣累積在同一個地方。']],
+ on(){document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'))}},
+'p3-2':{k:'3 被找到 · 每週一件',t:'每人每週只做一件事',p:'<mark>不用懂技術：寫下一個客戶問過的問題。</mark>其他交給 AI 和網站。',
+ vis:()=>`<div class="steps" id="stp"></div><div class="counter"><span class="num" id="cN"></span><small id="cS"></small><input type="range" min="5" max="60" step="1" id="cR" aria-label="參與人數"></div>`,
+ cards:[['1 分鐘','傳一句「客戶問過我…」。'],['AI 整理','變成一篇問答＋一支短片腳本。'],['累積','文章越多，被搜尋、被 AI 引用的機會越大。']],
+ on(){const L=['寫下 1 個客戶問過的問題','AI 整理成一篇問答','上到 ISBM 網站','剪成 1 支短片分享'];
+  $('#stp').innerHTML=L.map((l,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${S.steps[i]?'checked':''}><span><b class="num" style="color:var(--au)">${i+1}</b>　${l}</span></label>`).join('');
+  $('#stp').querySelectorAll('input').forEach(c=>c.onchange=()=>{S.steps[c.dataset.i]=c.checked?1:0;save()});
+  const r=$('#cR');r.value=S.people;const u=()=>{S.people=+r.value;save();$('#cN').textContent=(S.people*52).toLocaleString();$('#cS').textContent=`篇／年＝${S.people} 人 × 52 週（拉拉看）`};r.oninput=u;u()}},
+'p4-1':{k:'4 保底 · 保底包',t:'人人都有保底可以給學員',p:'<mark>不是每個人都會教課，但每個人都能交出同一份保底。</mark>點一格打開。',
+ vis:()=>`<span class="demo">範例</span><div class="grid2" id="box" style="grid-template-columns:repeat(2,1fr)"></div><div class="out" id="bo"></div>`,
+ cards:[['同一份','教材、範例、檢查表都一樣，品質一致。'],['不會教也能帶','照步驟帶學員做，AI 負責解說。'],['學員帶得走','上完課手上有一份改好的簡報。']],
+ on(){const B=[['2 小時課','AI 取代傳統 PPT：用 AI 把簡報做成互動網頁。'],['簡報健檢表','10 項打勾：一頁一重點、數字有來源、手機看得清楚…'],['前後對照','學員自己的簡報改造前／改造後，一頁並排。'],['工作流一張圖','把一件例行工作畫成流程圖，找出可以少掉的一步。']];
+  $('#box').innerHTML=B.map((b,i)=>`<button class="opt" data-i="${i}"><span class="num" style="color:var(--mint);font-size:clamp(18px,3vh,28px)">0${i+1}</span><span class="o1">${b[0]}</span></button>`).join('');
+  const pick=i=>{$('#box').querySelectorAll('.opt').forEach((b,k)=>b.classList.toggle('on',k==i));$('#bo').innerHTML=`<b>${B[i][0]}</b>：${B[i][1]}`};$('#box').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(0)}},
+'p4-2':{k:'4 保底 · 學員飛輪',t:'學員成果，變成大家的搜尋流量',p:'<mark>每上一班，網站就多一批真實案例。</mark>按「轉一圈」。',
+ vis:()=>`<svg id="fw" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet"></svg><div class="vtools"><button class="pill gold" id="fwb">轉一圈</button><span class="pill num" id="fwc">第 0 圈</span></div>`,
+ cards:[['真實案例','學員同意後，前後對照放上網站。'],['被搜尋','案例＋問答，SEO、AEO、GEO 都更有料。'],['新學員','看到案例找上門，再分給會員帶班。']],
+ on(){const g=$('#fw');const N=[['學員上課',200,30],['成果頁',340,110],['被搜尋',200,190],['新學員',60,110]];
+  let h=`<ellipse cx="200" cy="110" rx="140" ry="80" fill="none" stroke="rgba(61,220,151,.4)" stroke-width="3" stroke-dasharray="6 6"/>`;
+  N.forEach((n,i)=>h+=`<g class="nd"><rect x="${n[1]-50}" y="${n[2]-16}" width="100" height="32" rx="16" fill="#04281b" stroke="#3ddc97"/><text x="${n[1]}" y="${n[2]+5}" text-anchor="middle" font-size="14" font-weight="900" fill="#ecfff5">${n[0]}</text></g>`);
+  h+=`<circle id="fwd" r="9" fill="#f5c451" cx="200" cy="30"/>`;g.innerHTML=h;let c=0,busy=0;
+  $('#fwb').onclick=()=>{if(busy)return;busy=1;const t0=performance.now();const nd=g.querySelectorAll('.nd rect');const f=t=>{const p=Math.min(1,(t-t0)/2200);const a=-Math.PI/2+p*Math.PI*2;$('#fwd').setAttribute('cx',200+Math.cos(a)*140);$('#fwd').setAttribute('cy',110+Math.sin(a)*80);nd.forEach((r,i)=>r.setAttribute('stroke',p>=i/4?'#f5c451':'#3ddc97'));if(p<1)requestAnimationFrame(f);else{busy=0;c++;$('#fwc').textContent=`第 ${c} 圈`}};requestAnimationFrame(f)}}},
+'p5-1':{k:'5 接專業 · 你的專業',t:'保底之後，接回你自己的專業',p:'<mark>先用同一個產品建立信任，再接你的本業。</mark>點你的行業。',
+ vis:()=>`<span class="demo">範例</span><div class="grid2" id="pro" style="grid-template-columns:repeat(3,1fr)"></div><div class="out" id="po"></div>`,
+ cards:[['順序','保底課 → 學員信任 → 介紹你的本業。'],['不硬推','學員看見你用 AI 幫他做了一件事，自然會問你。'],['Power Team','同一班學員，不同專業的會員一起接。']],
+ on(){const P=[['保險','理賠流程做成一頁看懂的網頁'],['裝潢','報價單變成可以點的互動網頁'],['會計','三大報表做成一頁儀表板'],['餐飲','菜單成本表＋出餐流程圖'],['人資','新人訓練流程網頁'],['製造','產線流程與交期追蹤頁']];
+  $('#pro').innerHTML=P.map((p,i)=>`<button class="opt" data-i="${i}" style="align-items:center"><span class="o1">${p[0]}</span></button>`).join('');
+  const pick=i=>{$('#pro').querySelectorAll('.opt').forEach((b,k)=>b.classList.toggle('on',k==i));$('#po').innerHTML=`<b>${P[i][0]} × AI</b>：${P[i][1]}`};$('#pro').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(0)}},
+'p5-2':{k:'5 接專業 · 這次決定',t:'這次會議要決定三件事',p:'勾好就能<mark>複製議程</mark>，首頁也同步。',
+ vis:()=>`<div class="steps" id="dc"></div><div class="counter"><button class="pill gold" id="copyD">複製會議議程</button><small id="dMsg"></small></div>`,
+ cards:[['第 1–30 天','高雄影響力分會試辦一班保底課。'],['第 31–60 天','每人每週 1 個客戶問題，網站開始累積問答。'],['第 61–90 天','整理成果，帶到其他 5 個分會複製。']],
+ on(){drawDecide('#dc');$('#copyD').onclick=()=>copyAgenda('#dMsg')}}
+};
+
+/* ---------- 共用 ---------- */
+function drawDecide(sel){const el=$(sel);el.innerHTML=DECIDE.map((d,i)=>`<label class="chk"><input type="checkbox" data-i="${i}" ${S.decide[i]?'checked':''}><span>${d}</span></label>`).join('');
+ el.querySelectorAll('input').forEach(c=>c.onchange=()=>{S.decide[c.dataset.i]=c.checked?1:0;save()})}
+function copyAgenda(msg){const t='ISBM 共同主軸會議議程\n'+DECIDE.map((d,i)=>`${i+1}. ${d}　${S.decide[i]?'【同意】':'【待討論】'}`).join('\n')+'\n提案：https://isbm-network.github.io/axis/';
+ const ok=()=>{$(msg).textContent='已複製'};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>fb());else fb();
+ function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){$(msg).textContent='請手動複製'}a.remove()}}
+
+/* ---------- 首頁 ---------- */
+$('#route').innerHTML=ST.map((s,i)=>`<button class="stop" data-i="${i}"><span class="dot num">${i+1}</span><span>${s.n}</span></button>`).join('');
+$('#route').querySelectorAll('.stop').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$('#popT').textContent=`${i+1}　${ST[i].n}`;$('#popP').textContent=ST[i].pop;$('#popA').href=`#p${i+1}-1`;$('#pop').classList.add('on')});
+$('#popX').onclick=()=>$('#pop').classList.remove('on');
+$('#copyH').onclick=()=>copyAgenda('#hMsg');
+
+/* ---------- 課綱 ---------- */
+$('#syl').insertAdjacentHTML('beforeend',ST.map((s,i)=>`<div class="col" data-s="${i}"><a class="tile" href="#p${i+1}-1"><span class="n">${i+1}</span><span class="t">${s.n}</span></a><div class="subs">${s.subs.map((x,j)=>`<a class="sp" href="#p${i+1}-${j+1}" data-id="p${i+1}-${j+1}">${x}</a>`).join('')}</div></div>`).join(''));
+
+let cur=0;
+function show(){const h=location.hash.slice(1);const k=PAGES.findIndex(p=>p.id===h);
+ if(k<0){$('#home').classList.add('on');$('#deck').classList.remove('on');$('#hN').textContent=(S.people*52).toLocaleString();drawDecide('#hDecide');setNet(-1);return}
+ $('#home').classList.remove('on');$('#deck').classList.add('on');$('#pop').classList.remove('on');cur=k;const P=PAGES[k],r=R[P.id];S.seen[P.id]=1;save();
+ document.querySelectorAll('.col').forEach(c=>{const s=+c.dataset.s;c.classList.toggle('cur',s===P.s);c.classList.toggle('seen',ST[s].subs.some((x,j)=>S.seen[`p${s+1}-${j+1}`]))});
+ document.querySelectorAll('.sp').forEach(a=>{a.classList.toggle('cur',a.dataset.id===P.id);a.classList.toggle('seen',!!S.seen[a.dataset.id])});
+ $('#hd').innerHTML=`<div class="k">${r.k}</div><h2>${r.t}</h2><p>${r.p}</p>`;
+ $('#body').innerHTML=`<div class="vis">${r.vis()}</div><div class="side"><div class="cards" id="cards">${r.cards.map(c=>`<div class="card"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('')}</div><div class="dots" id="dots">${r.cards.map((c,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>`;
+ const cs=$('#cards');cs.onscroll=()=>{const i=Math.round(cs.scrollLeft/(cs.firstElementChild.offsetWidth+10));$('#dots').querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k===i))};
+ $('#dots').querySelectorAll('i').forEach((d,i)=>{d.style.cursor='pointer';d.onclick=()=>cs.scrollTo({left:i*(cs.firstElementChild.offsetWidth+10),behavior:'smooth'})});
+ r.on&&r.on();
+ $('#pc').textContent=`${k+1} / ${PAGES.length}`;$('#prev').disabled=k===0;$('#prev').style.opacity=k?1:.35;$('#next').textContent=k===PAGES.length-1?'回首頁 ›':'下一頁 ›';
+ requestAnimationFrame(place);setNet(P.s)}
+function place(){const c=document.querySelector('.col.cur .n');if(!c)return;const b=$('#syl').getBoundingClientRect(),r=c.getBoundingClientRect();const bc=$('#beacon');bc.style.left=(r.left-b.left)+'px';bc.style.top=(r.top-b.top)+'px';bc.style.width=r.width+'px';bc.style.height=r.height+'px';
+ const f=document.querySelector('.col[data-s="0"] .n').getBoundingClientRect();$('#fill').style.width=Math.max(0,r.left-f.left)+'px';$('#fill').style.left=(f.left-b.left+f.width/2)+'px'}
+$('#prev').onclick=()=>{if(cur>0)location.hash=PAGES[cur-1].id};
+$('#next').onclick=()=>{location.hash=cur<PAGES.length-1?PAGES[cur+1].id:'home'};
+addEventListener('keydown',e=>{if(!$('#deck').classList.contains('on')){if(e.key==='Escape')$('#pop').classList.remove('on');return}
+ if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click();if(e.key==='Escape')zoom(false)});
+function zoom(on){$('#stage').classList.toggle('zoom',on);try{if(on&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+$('#zoomB').onclick=()=>zoom(true);$('#zoomX').onclick=()=>zoom(false);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)$('#stage').classList.remove('zoom')});
+addEventListener('hashchange',show);addEventListener('resize',()=>{place();sizeBg()});
+
+/* ---------- 背景：媒合網路，越往後越多人連到金色產品 ---------- */
+const cv=$('#bg'),cx=cv.getContext('2d');let W,H,NODES=[],level=-1;
+function sizeBg(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0);
+ if(!NODES.length)for(let i=0;i<46;i++)NODES.push({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0004,vy:(Math.random()-.5)*.0004})}
+function setNet(s){level=s}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){cx.clearRect(0,0,W,H);const g=cx.createRadialGradient(W/2,H*.55,0,W/2,H*.55,Math.max(W,H)*.7);g.addColorStop(0,'#06301f');g.addColorStop(1,'#020d08');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ const C={x:W/2,y:H*.6};const linked=level<0?NODES.length*.5:Math.round(NODES.length*(level+1)/5);
+ NODES.forEach((n,i)=>{if(!reduce){n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>1)n.vx*=-1;if(n.y<0||n.y>1)n.vy*=-1}
+  const x=n.x*W,y=n.y*H;
+  for(let j=i+1;j<NODES.length;j++){const m=NODES[j],dx=x-m.x*W,dy=y-m.y*H,d=Math.hypot(dx,dy);if(d<130){cx.strokeStyle=`rgba(61,220,151,${.16*(1-d/130)})`;cx.beginPath();cx.moveTo(x,y);cx.lineTo(m.x*W,m.y*H);cx.stroke()}}
+  if(i<linked){cx.strokeStyle='rgba(245,196,81,.10)';cx.beginPath();cx.moveTo(x,y);cx.lineTo(C.x,C.y);cx.stroke()}
+  cx.fillStyle=i<linked?'rgba(245,196,81,.55)':'rgba(61,220,151,.5)';cx.beginPath();cx.arc(x,y,2.2,0,7);cx.fill()});
+ cx.fillStyle='rgba(245,196,81,.25)';cx.beginPath();cx.arc(C.x,C.y,10+ (level+1)*3,0,7);cx.fill();
+ if(!reduce)requestAnimationFrame(draw)}
+sizeBg();draw();show();
+})();
+</script>
+</body>
+</html>
